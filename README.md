@@ -1,21 +1,42 @@
 # MM_Project: Liquidity under stress
 
-Group project, Market Microstructure (WU Vienna, WS 2026/27).
-Question: after the Binance hack of 29 Oct 2026, did spreads widen because of adverse selection (Glosten-Milgrom) or because of inventory risk (Ho-Stoll)?
+Market Microstructure group project (WU Vienna, WS 2026/27). Question: after the Binance hack of 29 Oct 2026, did spreads widen because of adverse selection (Glosten-Milgrom) or because of inventory risk (Ho-Stoll)?
 
-## Contents
-- `DATA_AND_FINDINGS.md`: data errors and gaps, and a short summary of what we found so far.
-- `slides/proposal_deck.html`: proposal presentation (17 Dec 2026). Open in a browser; print to PDF with a 1920x1080 page size.
-- `R/01_first_look.R`: first look at the data (inventory, collector stability, hack-day trades, slide 7 chart, turnover vs. baseline).
-- `R/02_spread_volume.R`: quoted spread before/after the hack and turnover before/during the hack, each against a baseline of five normal weekdays (20, 21, 23, 27, 28 Oct). Reads `./data` by default; caches 1-minute panels in `data/derived/`.
-- `R/03_btc_usdc_spread_ticks.R`: BTC/USDC quoted spread in cents and ticks over the whole period (tick = 1 cent on Binance, 10 cents on Bybit, KuCoin, OKX), with data gaps shaded and lines for the hack (29 Oct 20:05 UTC) and the reopening of withdrawals (1 Nov 06:00 UTC).
-- `figures/`: charts produced by the scripts.
-- `tables/`: CSV tables produced by `02_spread_volume.R`.
+## Setup after cloning
 
-## Data
-Not in the repo (too large). Set `MM_DATA_DIR` to the folder `MM Project Data`, or edit the path at the top of the script.
+1. **R packages:** `install.packages(c("arrow", "dplyr", "tidyr", "ggplot2"))`
+2. **Our own data** (not in git): copy the folder contents to `data/`, so the files sit at `data/<table>/date=YYYY-MM-DD/part-0.parquet`.
+3. **Python, for the downloader** (in PowerShell, from the repo root):
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\python -m pip install -r download\requirements.txt
+   copy .env.example .env   # then put your free CryptoHFTData key into .env
+   ```
+4. **Download the web data** (optional, see [download/README.md](download/README.md)):
+   ```powershell
+   .venv\Scripts\python download\download_web_data.py --start 2026-10-19 --end 2026-11-08
+   ```
 
-Our own collector data has gaps: no order book on 22 Oct, and a 9-hour outage on 25/26 Oct. A useful alternative with better data quality is [CryptoHFTData](https://www.cryptohftdata.com/datasets/binance-orderbook-data). It is free and has 20–100 ms order book updates and deeper books for Binance, Bybit, OKX, Kraken and Bitget, and it is complete in the hours where ours is missing. It has no KuCoin. Details and checks are in `DATA_AND_FINDINGS.md`.
+Run the R scripts from the repo root in RStudio or PowerShell, for example `Rscript R/02_spread_volume.R`. Don't use Git Bash: R crashed when started from it.
 
-## Status of the R script
-Sections 3-5 (trades, chart, turnover multiples) were tested on a CSV sample of Binance ETH/USDT and BTC/USDC trades; the results match the slide (peak 20:40 UTC, 46x baseline, price -4.5 %). The `arrow` parquet-reading part (sections 1-3 loading) could not be run in the authoring environment, so run it once and report errors.
+## What's where
+
+| Path | Content |
+|---|---|
+| `R/01_first_look.R` | First look: inventory, collector stability, hack-day turnover. Needs `Sys.setenv(MM_DATA_DIR = "data")` first |
+| `R/02_spread_volume.R` | Spread and turnover around the hack vs. baseline → `figures/04–07`, `tables/` |
+| `R/03_btc_usdc_spread_ticks.R` | BTC/USDC spread in cents/ticks over the whole period → `figures/08` |
+| `download/` | Downloader for CryptoHFTData (Binance, Bybit, OKX) → `data_web/` |
+| `DATA_AND_FINDINGS.md` | Data errors, results, comparison with CryptoHFTData |
+| `slides/proposal_deck.html` | Proposal deck (open in a browser) |
+
+Ignored by git: `data/`, `data_web/`, `.venv/`, `.env`.
+
+## Findings in brief
+
+- **Data gaps in our own data:** no order book on 22 Oct, and a 9-hour collector outage on 25/26 Oct. The baseline days (20, 21, 23, 27, 28 Oct) are clean.
+- **Spread:** normal until 20:05 UTC on 29 Oct, then 1.3× (Binance ETH/USDT) to 31× (KuCoin BTC/USDC) wider, strongest on small exchanges and USDC pairs. Back to normal by 31 Oct.
+- **Volume:** 2.5–22× normal during the hack, mostly ETH, with net selling.
+- **CryptoHFTData** is the better source for Binance, Bybit and OKX: complete where ours has gaps, at least as fast, deeper books. It has no KuCoin.
+
+Details: [DATA_AND_FINDINGS.md](DATA_AND_FINDINGS.md).

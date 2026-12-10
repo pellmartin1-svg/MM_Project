@@ -3,3 +3,7 @@
 .Rproj.user/
 *.parquet
 data/
+data_web/
+.venv/
+__pycache__/
+.env
