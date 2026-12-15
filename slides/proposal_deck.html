@@ -185,6 +185,8 @@ section {
   font-size: 28px;
   color: var(--ink);
 }
+.tbl { width:100%; border-collapse:collapse; }
+.tbl th, .tbl td { padding:16px 20px; border-bottom:1px solid #C9C6BA; vertical-align:top; }
 
 .eq {
   font-family: 'EB Garamond', Georgia, serif;
@@ -296,8 +298,8 @@ body { margin:0; padding:24px 0; counter-reset:page; }
 </div>
 <div style="width:640px">
 <ul class="list">
-<li>Source: CryptoHFTData, Binance spot; about 1.2 GB for all files</li>
-<li>Trades carry price, size and the taker side, so no Lee–Ready step is needed; we use it only as a check</li>
+<li>Source: CryptoHFTData, Binance spot</li>
+<li>Trades carry price, size and the taker side</li>
 <li>We rebuild the book from each hourly snapshot plus the updates</li>
 <li>Checked for 29 October: no breaks in the update chain, trade counts match our own collector</li>
 </ul>
@@ -411,7 +413,19 @@ body { margin:0; padding:24px 0; counter-reset:page; }
 </table>
 <div class="card" style="width:660px;flex:none">
 <h3>Work packages</h3>
-<ul class="list" style="fon<li><b>Slide 1.</b> Opening (about 30 seconds). Our project looks at what happens to market liquidity when a large, sudden shock hits the biggest crypto exchange. We use the full order book and every trade on Binance spot around the hack on 29 October 2026, and we ask a specific question from the lectures: when spreads widen, is it because market makers fear informed traders, or because they are stuck with risky inventory?</li>
+<ul class="list" style="font-size:28px">
+<li>Data pipeline: book rebuild, 1-second panel, spreads, depth</li>
+<li>Price impact regressions (λ, β, γ)</li>
+<li>VPIN, literature, writing</li>
+</ul>
+</div>
+</div>
+<p class="note" style="font-size:28px;margin-top:32px">Main risks: one venue only, two baseline days, the 1-cent tick on ETH/USDT, rebuilding the full book correctly.</p>
+<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
+<p class="pg"></p>
+</section></div>
+<div class="notes"><h2 style="font-family:'EB Garamond',Georgia,serif">Speaker notes</h2><ul>
+<li><b>Slide 1.</b> Opening (about 30 seconds). Our project looks at what happens to market liquidity when a large, sudden shock hits the biggest crypto exchange. We use the full order book and every trade on Binance spot around the hack on 29 October 2026, and we ask a specific question from the lectures: when spreads widen, is it because market makers fear informed traders, or because they are stuck with risky inventory?</li>
 <li><b>Slide 2.</b> Motivation (about 1 minute). On 29 October 2026 around 6.3 billion dollars were drained from Binance hot wallets across ten blockchains, most of it within about 20 minutes starting at roughly 20:05 UTC. Tether froze more than 1.5 billion in USDT afterwards, and Binance said it would cover the losses. For us the interesting part is the structure: an event that starts before it is public, becomes public with some delay, and then triggers freezes and a withdrawal stop. That is exactly the kind of information shock the lecture models are about. Figures are from press reports; we will cite them in the report.</li>
 <li><b>Slide 3.</b> Research question (about 1.5 minutes). Both channels predict wider spreads in a crisis, so just observing wider spreads does not tell us why. The two models make different predictions. In Glosten–Milgrom the spread is driven by the probability of informed trading. In the inventory model the spread is 2 rho sigma squared, so it follows volatility. Kyle adds a twist: lambda is sigma of the fundamental over two times sigma of noise trading, so a wave of panic selling can lower lambda even though information is arriving. Our contribution is to measure all of these around one clean event and see which channel explains the widening.</li>
 <li><b>Slide 4.</b> Framework (about 1 minute). Instead of listing lecture concepts, this slide says what we measure and why. First, the cost of a small trade: quoted, effective and realized half-spread. The realized spread is what the liquidity provider keeps after the price has moved. Second, depth and the cost of larger orders. On Binance the ETH/USDT spread is stuck at the minimum tick of one cent, so the stress does not show up there, it shows up in how much can be traded near the midquote. Third, price impact: how much of a trade's effect is permanent and how much reverses. Fourth, VPIN, an intraday measure of how one-sided order flow is, because the classic PIN needs daily data. Fifth, realized variance, the driver of inventory risk. The order sizes for s of q are examples, we fix them after looking at the data.</li>
@@ -421,7 +435,6 @@ body { margin:0; padding:24px 0; counter-reset:page; }
 <li><b>Slide 8.</b> Method (about 1.5 minutes). The core is the price impact regression from lecture 4 with the inventory extension. The coefficient on signed order size has two parts, lambda for information and beta for inventory, which have the same short-run effect. The trick from the lecture is that order flow is autocorrelated, so only the unexpected part carries information. That identifies lambda separately from beta. Gamma captures order-processing costs and shows up as a transient reversal. First we rebuild the order book from the hourly snapshots and the updates and aggregate to a one-second panel. We estimate everything in rolling windows, so we can see how the parameters move through the event. The test is then simple: does the spread co-move with realized variance, which supports inventory risk, or with VPIN and lambda, which supports adverse selection? As a check we apply the Lee-Ready algorithm to the trades and compare it with the exchange's taker flag. Known caveats from the lecture: tick rounding and heteroskedasticity, so we use robust or GMM-type standard errors.</li>
 <li><b>Slide 9.</b> Extensions (about 1 minute). Once the core is in place, the data lets us add three comparisons. First, USDT against USDC pairs: Tether actively froze funds, so we can ask whether the USDT market shows different adverse selection. Second, BTC, ETH and SOL: the assets differ in liquidity, which connects to the illiquidity premium from lecture 5. With only four pairs this stays a discussion, not a regression. Third, recovery: how long do depth and price impact take to return to normal, within the event day and on the following Friday. These are extensions, we only do them if the core is finished on time.</li>
 <li><b>Slide 10.</b> Plan and close (about 1 minute). The data are already downloaded and checked for the event day. After today the next step is the one-second panel from the order book files, which means rebuilding the book from snapshots and updates. Then the full estimation until mid-January, the exam on 14 January, and the writing phase with submission on 29 January. The work falls into three packages: data and liquidity measures, price impact regressions, and VPIN, literature and writing. Main risks are that we have one venue only, a baseline of two days, the one-cent tick on ETH/USDT, and getting the full book reconstruction right. Closing: we would welcome feedback on the event window and on whether the adverse selection versus inventory framing is the right focus.</li>
- per day. Then the full estimation until mid-January, the exam on 14 January, and the writing phase with submission on 29 January. The work split is natural: one person on data and liquidity measures, one on price impact regressions, one on VPIN, literature and writing. Main risks are the data volume, aligning timestamps across venues, and thin markets such as KuCoin SOL/USDC, which we treat as robustness checks. Closing: we would welcome feedback on the event window and on whether the adverse selection versus inventory framing is the right focus.</li>
 </ul></div>
 </body>
 </html>
