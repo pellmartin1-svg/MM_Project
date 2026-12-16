@@ -397,29 +397,6 @@ body { margin:0; padding:24px 0; counter-reset:page; }
 <p class="foot">Liquidity under stress · Market Microstructure proposal</p>
 <p class="pg"></p>
 </section></div>
-<div class="wrap"><section id="plan" class="tint" lang="en" data-transition="fade">
-<p class="eyebrow">Plan</p>
-<h2 class="title">From proposal to the report on 29 January</h2>
-<div class="row" style="gap:56px">
-<table class="tbl" style="width:980px;align-self:flex-start">
-<tr style="background:#DCD9CE"><th style="width:34%;text-align:left">When</th><th style="width:66%;text-align:left">What</th></tr>
-<tr><td>17 Dec</td><td>Proposal presentation</td></tr>
-<tr><td>18 Dec – 13 Jan</td><td>Full estimation: λ, β, γ, VPIN, extensions</td></tr><tr><td>15 – 28 Jan</td><td>Writing (about 15 pages)</td></tr>
-<tr><td>29 Jan</td><td>Submission of the report</td></tr>
-</table>
-<div class="card" style="width:660px;flex:none">
-<h3>Work packages</h3>
-<ul class="list" style="font-size:28px">
-<li>Data pipeline: book rebuild, 1-second panel, spreads, depth</li>
-<li>Price impact regressions (λ, β, γ)</li>
-<li>VPIN, literature, writing</li>
-</ul>
-</div>
-</div>
-<p class="note" style="font-size:28px;margin-top:32px">Main risks: Bybit is no clean control, baseline days differ, quoted spreads at one tick, rebuilding the full book correctly.</p>
-<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
-<p class="pg"></p>
-</section></div>
 <div class="notes"><h2 style="font-family:'EB Garamond',Georgia,serif">Speaker notes</h2><ul>
 <li><b>Slide 1.</b> Opening (about 30 seconds). Our project looks at what happens to market liquidity when a large, sudden shock hits the biggest crypto exchange. We use the order book and every trade on Binance and Bybit spot around the hack on 29 October 2026, and we ask a specific question from the lectures: when spreads widen, is it because market makers fear informed traders, or because they are stuck with risky inventory?</li>
 <li><b>Slide 2.</b> Motivation (about 1 minute). On 29 October 2026 around 6.3 billion dollars were drained from Binance hot wallets across ten blockchains, most of it within about 20 minutes starting at roughly 20:05 UTC. Tether froze more than 1.5 billion in USDT afterwards, and Binance said it would cover the losses. For us the interesting part is the structure: an event that starts before it is public, becomes public with some delay, and then triggers freezes and a withdrawal stop. That is exactly the kind of information shock the lecture models are about. Figures are from press reports; we will cite them in the report.</li>
@@ -430,7 +407,6 @@ body { margin:0; padding:24px 0; counter-reset:page; }
 <li><b>Slide 7.</b> First look (about 1.5 minutes). This is a first result from the trade data only, ETH/USDT on Binance, in 10-minute bins. The red bars are 29 October, the blue line is the average of 22 to 28 October for the same time of day. Turnover explodes after 20:00 UTC and peaks at 20:40 with 88.8 million dollars in ten minutes, about 26 times the baseline. Bybit shows the same jump, also about 26 times its normal level. The price falls about 4.5 percent on both exchanges, and net selling dominates on Binance. One thing we want to investigate: in the 10 minutes up to 20:00, shortly before the reported start of the hack at 20:05, Binance turnover is already about 4.6 times normal and sell-heavy, while Bybit is only about 1.5 times normal. That could be unrelated, for example one large seller on Binance, or it could be early informed trading. This is exactly where VPIN and price impact estimates on the order book data will help. We do not claim anything yet.</li>
 <li><b>Slide 8.</b> Method (about 1.5 minutes). The core is the price impact regression from lecture 4 with the inventory extension. The coefficient on signed order size has two parts, lambda for information and beta for inventory, which have the same short-run effect. The trick from the lecture is that order flow is autocorrelated, so only the unexpected part carries information. That identifies lambda separately from beta. Gamma captures order-processing costs and shows up as a transient reversal. First we rebuild the order book from the hourly snapshots and the updates and aggregate to a one-second panel. We estimate everything in rolling windows, so we can see how the parameters move through the event. The test is then simple: does the spread co-move with realized variance, which supports inventory risk, or with VPIN and lambda, which supports adverse selection? As a check we apply the Lee-Ready algorithm to the trades and compare it with the exchange's taker flag. Known caveats from the lecture: tick rounding and heteroskedasticity, so we use robust or GMM-type standard errors.</li>
 <li><b>Slide 9.</b> Extensions (about 1 minute). Once the core is in place, the data lets us add three comparisons. First, Binance against Bybit: Binance was the hacked exchange, Bybit a competitor that was not directly affected, so we can ask whether adverse selection and the loss of depth were specific to the hacked venue. Second, BTC, ETH, SOL and XRP: the assets differ in liquidity, which connects to the illiquidity premium from lecture 5. With only four assets this stays a discussion, not a regression. Third, recovery: how long do depth and price impact take to return to normal, within the event day, over the following week and around the reopening of withdrawals on 1 November. These are extensions, we only do them if the core is finished on time.</li>
-<li><b>Slide 10.</b> Plan and close (about 1 minute). The data are already downloaded and checked for all 15 days. After today the next step is the one-second panel from the order book files, which means rebuilding the book from snapshots and updates. Then the full estimation until mid-January and the writing phase with submission on 29 January. The work falls into three packages: data and liquidity measures, price impact regressions, and VPIN, literature and writing. Main risks are that Bybit is no clean control, since traders may have moved there, that baseline days differ, that quoted spreads sit at one tick, and getting the full book reconstruction right. Closing: we would welcome feedback on the event window and on whether the adverse selection versus inventory framing is the right focus.</li>
 </ul></div>
 </body>
 </html>
