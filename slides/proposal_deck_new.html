@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Market Microstructure Proposal: Liquidity around the Binance Hack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
+<style>
+:root {
+  --ink: #101A2E;
+  --paper: #F6F5F0;
+  --tint: #ECEAE2;
+  --blue: #255B8C;
+  --sky: #8DBBE3;
+  --rust: #B5432C;
+  --muted: #4A5568;
+  --mutedlt: #B9C4D6;
+}
+
+body {
+  font-family: 'Public Sans', Arial, sans-serif;
+  color: var(--ink);
+}
+
+section {
+  padding: 128px 128px 160px;
+  counter-increment: page;
+}
+
+.light { background: var(--paper); }
+.tint { background: var(--tint); }
+.dark { background: var(--ink); color: var(--paper); }
+
+/* type */
+.eyebrow {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0 0 24px;
+}
+.dark .eyebrow { color: var(--sky); }
+
+.title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 48px;
+}
+
+.cover-title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 120px;
+  font-weight: 500;
+  line-height: 1.0;
+  color: var(--paper);
+  margin: 0 0 40px;
+}
+.cover-sub {
+  font-size: 40px;
+  line-height: 1.3;
+  color: var(--mutedlt);
+  margin: 0;
+  width: 1300px;
+}
+.cover-meta {
+  position: absolute;
+  left: 128px;
+  top: 840px;
+  width: 1500px;
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--mutedlt);
+  margin: 0;
+}
+
+/* footer */
+.foot {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1100px;
+  font-size: 24px;
+  color: var(--muted);
+  margin: 0;
+}
+.pg {
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  width: 200px;
+  text-align: right;
+  font-size: 24px;
+  color: var(--muted);
+  margin: 0;
+}
+.pg::after { content: counter(page); }
+
+/* layout helpers */
+.row { display: flex; gap: 40px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+
+.card {
+  flex: 1;
+  background: var(--paper);
+  padding: 44px;
+  border-top: 6px solid var(--blue);
+}
+.light .card { background: var(--tint); }
+.card h3 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+.card .txt {
+  font-size: 30px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.stat {
+  flex: 1;
+  background: var(--paper);
+  padding: 48px;
+  border-top: 6px solid var(--rust);
+}
+.stat .num {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 120px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--rust);
+  margin: 0 0 20px;
+}
+.stat .lbl {
+  font-size: 32px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.tile {
+  background: var(--paper);
+  padding: 36px 40px;
+  border-top: 6px solid var(--blue);
+}
+.tile .num {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 80px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--blue);
+  margin: 0 0 12px;
+}
+.tile .lbl {
+  font-size: 28px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.note {
+  font-size: 30px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 40px 0 0;
+}
+.src {
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 28px 0 0;
+}
+
+.list {
+  margin: 0;
+  padding-left: 36px;
+  font-size: 30px;
+  line-height: 1.4;
+}
+.list li { margin: 12px 0; }
+
+.tbl {
+  font-size: 28px;
+  color: var(--ink);
+}
+.tbl { width:100%; border-collapse:collapse; }
+.tbl th, .tbl td { padding:16px 20px; border-bottom:1px solid #C9C6BA; vertical-align:top; }
+
+.eq {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 28px;
+}
+
+.band {
+  background: var(--tint);
+  padding: 28px 36px;
+  border-left: 6px solid var(--blue);
+}
+.band .bl {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0 0 8px;
+}
+.band .bt {
+  font-size: 28px;
+  line-height: 1.35;
+  margin: 0;
+}
+.band .bt-accent { color: var(--rust); }
+
+/* standalone viewer: stacked 16:9 slides, scaled to 50 %; print to PDF at full size */
+html { background:#d9d9d4; }
+body { margin:0; padding:24px 0; counter-reset:page; }
+.wrap { width:960px; height:540px; margin:0 auto 24px; position:relative; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.25); }
+.wrap section { width:1920px; height:1080px; box-sizing:border-box; position:absolute; left:0; top:0; transform:scale(.5); transform-origin:top left; overflow:hidden; }
+.wrap section h1, .wrap section h2, .wrap section h3, .wrap section p, .wrap section ul, .wrap section ol { }
+.notes { width:960px; margin:40px auto; font:16px/1.5 'Public Sans', Arial, sans-serif; color:#101A2E; }
+.notes ul { padding-left:0; list-style:none; }
+.notes li { margin:0 0 14px; }
+@media print {
+  @page { size:1920px 1080px; margin:0; }
+  html { background:none; }
+  body { padding:0; }
+  .wrap { width:1920px; height:1080px; margin:0; box-shadow:none; page-break-after:always; }
+  .wrap section { transform:none; }
+  .notes { display:none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap"><section id="cover" class="dark" lang="en" data-transition="fade">
+<p class="eyebrow">Market Microstructure · Project proposal</p>
+<h1 class="cover-title">Liquidity under stress</h1>
+<p class="cover-sub">Adverse selection or inventory risk? Evidence from the Binance hack of 29 October 2026</p>
+<p class="cover-meta">Christoph Leitner · Ivan Morozov · Martin Pell<br>Market Microstructure – Theory &amp; Applications, WS 2026/27 · 17 December 2026</p>
+</section></div>
+<div class="wrap"><section id="event" class="tint" lang="en" data-transition="fade">
+<p class="eyebrow">The event</p>
+<h2 class="title">A $6.3 billion shock to the largest crypto exchange</h2>
+<div class="row">
+<div class="stat"><p class="num">$6.3bn</p><p class="lbl">drained from Binance hot wallets across ten blockchains on 29 October 2026</p></div>
+<div class="stat"><p class="num">≈20 min</p><p class="lbl">for most of the transfers, starting at about 20:05 UTC</p></div>
+<div class="stat"><p class="num">$1.5bn+</p><p class="lbl">in USDT frozen by Tether in response to the hack</p></div>
+</div>
+<p class="note">For market microstructure this is a sudden, large information event: the news becomes public with a delay, and liquidity providers must quote through it.</p>
+<p class="src">Sources: ShiftDelete.net (30 Oct 2026) and Silicon Report on the Tether freeze (Oct 2026).</p>
+<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
+<p class="pg"></p>
+</section></div>
+<div class="wrap"><section id="question" class="light" lang="en" data-transition="fade">
+<p class="eyebrow">Research question</p>
+<h2 class="title">When spreads widen under stress, is it adverse selection or inventory risk?</h2>
+<div class="row">
+<div class="card">
+<h3>Adverse selection</h3>
+<p class="txt">Glosten–Milgrom (1985): market makers fear informed traders. The spread grows with the share of informed orders and is widest when uncertainty is highest.</p>
+</div>
+<div class="card">
+<h3>Inventory risk</h3>
+<p class="txt">Ho &amp; Stoll (1981): risk-averse dealers are stuck with unbalanced inventory. The spread S = 2ρσ² grows with fundamental volatility, not with information.</p>
+</div>
+</div>
+<p class="note">Kyle (1985): λ = σᵥ / (2σᵤ). Informed trading raises price impact, panic noise trading lowers it, so the net effect is an empirical question.</p>
+<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
+<p class="pg"></p>
+</section></div>
+<div class="wrap"><section id="measures" class="tint" lang="en" data-transition="fade">
+<p class="eyebrow">Framework</p>
+<h2 class="title">What we measure and what we want to find out</h2>
+<table class="tbl">
+<tr style="background:#DCD9CE"><th style="width:44%;text-align:left">What we measure</th><th style="width:56%;text-align:left">What we want to find out</th></tr>
+<tr><td>Cost of a small trade: quoted, effective and realized half-spread</td><td>How much dearer did trading become, and how much of it did liquidity providers keep?</td></tr>
+<tr><td>Depth within ±10 bps and the cost s(q) of fixed order sizes, for example $10k, $100k and $1m</td><td>How much liquidity vanished, although the quoted spread stays at one tick?</td></tr>
+<tr><td>Price impact of trades: λ, β and γ in rolling windows</td><td>What part of the impact is permanent (information) and what reverses (inventory, processing)?</td></tr>
+<tr><td>One-sidedness of order flow: VPIN in volume buckets</td><td>Did informed trading rise, and did it start before the first reports?</td></tr>
+<tr><td>Realized variance per interval</td><td>Does the widening follow volatility, as inventory risk predicts?</td></tr>
+</table>
+<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
+<p class="pg"></p>
+</section></div>
+<div class="wrap"><section id="data" class="tint" lang="en" data-transition="fade">
+<p class="eyebrow">Data</p>
+<h2 class="title">Binance and Bybit: the order book and every trade</h2>
+<div class="row">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:960px">
+<div class="tile"><p class="num">8</p><p class="lbl">markets: BTC, ETH, SOL and XRP against USDT on both exchanges</p></div>
+<div class="tile"><p class="num">15 days</p><p class="lbl">22 Oct – 5 Nov 2026, trades and order book</p></div>
+<div class="tile"><p class="num">100 ms</p><p class="lbl">Binance book updates, full depth; Bybit 20 ms, 50 levels</p></div>
+<div class="tile"><p class="num">3.25M</p><p class="lbl">ETH/USDT trades on Binance on 29 October, 0.50M on Bybit</p></div>
+</div>
+<div style="width:640px">
+<ul class="list">
+<li>Source: CryptoHFTData, Binance and Bybit spot</li>
+<li>Trades carry price, size and the taker side</li>
+<li>We rebuild the book from each hourly snapshot plus the updates</li>
+<li>Checked all 15 days: every hour present, no crossed snapshots, no breaks in the update chain on the hack evening</li>
+</ul>
+</div>
+</div>
+<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
+<p class="pg"></p>
+</section></div>
+<div class="wrap"><section id="design" class="light" lang="en" data-transition="fade">
+<p class="eyebrow">Design</p>
+<h2 class="title">Event window against a baseline</h2>
+<div class="row">
+<div class="col" style="width:900px">
+<div class="band"><p class="bl">Baseline</p><p class="bt">22–28 October, the seven days before the event, weekend included, to capture day-to-day variation</p></div>
+<div class="band"><p class="bl">Event · 29 October</p><p class="bt">Pre-event, hack from about 20:05 UTC, first public news (time to be fixed), freezes around 22:00–22:30 UTC</p></div>
+<div class="band"><p class="bl">Aftermath</p><p class="bt">30 October – 5 November: how fast do depth and price impact recover? Withdrawals reopen on 1 November</p></div>
+</div>
+<div class="card" style="width:700px;flex:none;border-top-color:var(--rust)">
+<h3>Limits we handle</h3>
+<ul class="list" style="font-size:28px">
+<li>Baseline days differ: Binance ETH/USDT trades in 17–23 UTC ranged from 272k (25 Oct) to 726k (28 Oct)</li>
+<li>Quoted spread sits at one tick, so depth and s(q) carry the analysis</li>
+<li>Bybit's book has 50 levels per side, only 3–5 bps deep for BTC and ETH</li></ul>
+</div>
+</div>
+<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
+<p class="pg"></p>
+</section></div>
+<div class="wrap"><section id="firstlook" class="light" lang="en" data-transition="fade">
+<p class="eyebrow">First look</p>
+<h2 class="title">Turnover jumps up to 26× above a normal day</h2>
+<div class="row" style="gap:56px">
+<div style="position:relative;width:1000px;height:520px;flex:none">
+<div style="position:relative;width:1000px;height:500px">
+<p style="position:absolute;left:0;top:422px;width:70px;text-align:right;font-size:24px;line-height:36px;margin:0;color:#4A5568">0</p><p style="position:absolute;left:0;top:312px;width:70px;text-align:right;font-size:24px;line-height:36px;margin:0;color:#4A5568">25</p><p style="position:absolute;left:0;top:202px;width:70px;text-align:right;font-size:24px;line-height:36px;margin:0;color:#4A5568">50</p><p style="position:absolute;left:0;top:92px;width:70px;text-align:right;font-size:24px;line-height:36px;margin:0;color:#4A5568">75</p><p style="position:absolute;left:0;top:-18px;width:70px;text-align:right;font-size:24px;line-height:36px;margin:0;color:#4A5568">100</p>
+<div style="position:absolute;left:90px;top:0;width:900px;height:440px"><svg viewBox="0 0 900 440" width="900" height="440" xmlns="http://www.w3.org/2000/svg" aria-label="Bar chart of ETH/USDT turnover per 10 minutes on 29 October compared with the 22-28 October average"><line x1="0" y1="440.0" x2="900" y2="440.0" stroke="#C9C6BA" stroke-width="2"/><line x1="0" y1="330.0" x2="900" y2="330.0" stroke="#C9C6BA" stroke-width="2"/><line x1="0" y1="220.0" x2="900" y2="220.0" stroke="#C9C6BA" stroke-width="2"/><line x1="0" y1="110.0" x2="900" y2="110.0" stroke="#C9C6BA" stroke-width="2"/><line x1="0" y1="-0.0" x2="900" y2="-0.0" stroke="#C9C6BA" stroke-width="2"/><rect x="3" y="420.3" width="19" height="19.7" fill="#B5432C"/><rect x="28" y="401.3" width="19" height="38.7" fill="#B5432C"/><rect x="53" y="408.8" width="19" height="31.2" fill="#B5432C"/><rect x="78" y="390.1" width="19" height="49.9" fill="#B5432C"/><rect x="103" y="412.4" width="19" height="27.6" fill="#B5432C"/><rect x="128" y="424.0" width="19" height="16.0" fill="#B5432C"/><rect x="153" y="434.1" width="19" height="5.9" fill="#B5432C"/><rect x="178" y="427.6" width="19" height="12.4" fill="#B5432C"/><rect x="203" y="427.6" width="19" height="12.4" fill="#B5432C"/><rect x="228" y="429.2" width="19" height="10.8" fill="#B5432C"/><rect x="253" y="432.0" width="19" height="8.0" fill="#B5432C"/><rect x="278" y="326.8" width="19" height="113.2" fill="#B5432C"/><rect x="303" y="350.3" width="19" height="89.7" fill="#B5432C"/><rect x="328" y="426.0" width="19" height="14.0" fill="#B5432C"/><rect x="353" y="429.1" width="19" height="10.9" fill="#B5432C"/><rect x="378" y="242.9" width="19" height="197.1" fill="#B5432C"/><rect x="403" y="49.5" width="19" height="390.5" fill="#B5432C"/><rect x="428" y="328.0" width="19" height="112.0" fill="#B5432C"/><rect x="453" y="334.8" width="19" height="105.2" fill="#B5432C"/><rect x="478" y="316.8" width="19" height="123.2" fill="#B5432C"/><rect x="503" y="356.3" width="19" height="83.7" fill="#B5432C"/><rect x="528" y="362.8" width="19" height="77.2" fill="#B5432C"/><rect x="553" y="362.5" width="19" height="77.5" fill="#B5432C"/><rect x="578" y="391.5" width="19" height="48.5" fill="#B5432C"/><rect x="603" y="371.1" width="19" height="68.9" fill="#B5432C"/><rect x="628" y="383.6" width="19" height="56.4" fill="#B5432C"/><rect x="653" y="367.2" width="19" height="72.8" fill="#B5432C"/><rect x="678" y="369.5" width="19" height="70.5" fill="#B5432C"/><rect x="703" y="370.7" width="19" height="69.3" fill="#B5432C"/><rect x="728" y="366.2" width="19" height="73.8" fill="#B5432C"/><rect x="753" y="355.8" width="19" height="84.2" fill="#B5432C"/><rect x="778" y="365.4" width="19" height="74.6" fill="#B5432C"/><rect x="803" y="388.7" width="19" height="51.3" fill="#B5432C"/><rect x="828" y="396.1" width="19" height="43.9" fill="#B5432C"/><rect x="853" y="378.0" width="19" height="62.0" fill="#B5432C"/><rect x="878" y="400.7" width="19" height="39.3" fill="#B5432C"/><polyline points="12.5,418.8 37.5,428.1 62.5,431.4 87.5,420.7 112.5,427.5 137.5,427.9 162.5,428.1 187.5,429.4 212.5,427.8 237.5,416.4 262.5,412.8 287.5,415.1 312.5,415.5 337.5,429.3 362.5,421.8 387.5,425.2 412.5,424.9 437.5,423.4 462.5,426.4 487.5,413.6 512.5,407.1 537.5,405.7 562.5,432.9 587.5,433.6 612.5,428.6 637.5,434.1 662.5,432.9 687.5,426.9 712.5,429.6 737.5,420.3 762.5,428.3 787.5,431.1 812.5,426.8 837.5,418.0 862.5,430.5 887.5,433.0" fill="none" stroke="#255B8C" stroke-width="4" stroke-linejoin="round"/><line x1="312.5" y1="0" x2="312.5" y2="440" stroke="#101A2E" stroke-width="3" stroke-dasharray="10 8"/></svg></div>
+<p style="position:absolute;left:50px;top:452px;width:80px;text-align:center;font-size:24px;margin:0;color:#4A5568">18:00</p><p style="position:absolute;left:200px;top:452px;width:80px;text-align:center;font-size:24px;margin:0;color:#4A5568">19:00</p><p style="position:absolute;left:350px;top:452px;width:80px;text-align:center;font-size:24px;margin:0;color:#4A5568">20:00</p><p style="position:absolute;left:500px;top:452px;width:80px;text-align:center;font-size:24px;margin:0;color:#4A5568">21:00</p><p style="position:absolute;left:650px;top:452px;width:80px;text-align:center;font-size:24px;margin:0;color:#4A5568">22:00</p><p style="position:absolute;left:800px;top:452px;width:80px;text-align:center;font-size:24px;margin:0;color:#4A5568">23:00</p>
+<p style="position:absolute;left:412px;top:4px;width:420px;font-size:24px;font-weight:600;margin:0;color:#101A2E">Hack starts 20:05 UTC</p>
+<div style="position:absolute;left:640px;top:70px;width:24px;height:24px;background:#B5432C"></div>
+<p style="position:absolute;left:676px;top:64px;width:320px;font-size:24px;margin:0;line-height:1.2">29 Oct</p>
+<div style="position:absolute;left:640px;top:112px;width:24px;height:6px;background:#255B8C"></div>
+<p style="position:absolute;left:676px;top:100px;width:320px;font-size:24px;margin:0;line-height:1.2">22–28 Oct average</p>
+</div>
+</div>
+<div style="width:600px">
+<ul class="list" style="font-size:28px">
+<li>Peak at 20:40 UTC: $88.8M in 10 minutes against $3.4M on a normal day; Bybit jumps by the same factor</li>
+<li>ETH/USDT falls from about 2,337 to a low of 2,233 (−4.5 %) on both exchanges; net selling dominates on Binance</li>
+<li>Open question: $25.7M traded on Binance in the 10 minutes to 20:00, 4.6× normal and sell-heavy, but not on Bybit (1.5×)</li>
+</ul>
+</div>
+</div>
+<p class="src">Binance ETH/USDT, $M traded per 10-minute bin, UTC. Baseline: same bin averaged over 22–28 Oct. Source: Binance spot trades, CryptoHFTData.</p>
+<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
+<p class="pg"></p>
+</section></div>
+<div class="wrap"><section id="method" class="tint" lang="en" data-transition="fade">
+<p class="eyebrow">Method</p>
+<h2 class="title">Separating the two channels</h2>
+<div class="row" style="gap:56px">
+<div class="card" style="width:840px;flex:none">
+<h3>Price impact regression</h3>
+<p class="eq">Δpₜ = (λ + β) qₜ − λφ qₜ₋₁ + γ Δdₜ + εₜ</p>
+<p class="txt" style="font-size:28px"><b>λ</b> information, permanent impact<br><b>β</b> inventory, temporary impact<br><b>γ</b> order-processing cost<br>Autocorrelated order flow (φ) lets us identify λ and β separately.</p>
+</div>
+<div style="width:770px">
+<ol class="list" style="font-size:28px">
+<li>Rebuild the book from snapshots and updates; 1-second panel: midquote, depth, signed volume</li>
+<li>Estimate λ, β, γ, spreads and VPIN in rolling windows</li>
+<li>Test whether the spread follows realized variance (inventory) or VPIN and λ (adverse selection), baseline against event</li>
+<li>Check the taker flag against Lee–Ready; robustness: pairs, exchanges, window length, order size q</li>
+</ol>
+</div>
+</div>
+<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
+<p class="pg"></p>
+</section></div>
+<div class="wrap"><section id="extensions" class="light" lang="en" data-transition="fade">
+<p class="eyebrow">Extensions</p>
+<h2 class="title">Three extensions use the cross-section</h2>
+<div class="row">
+<div class="card">
+<h3>Binance vs. Bybit</h3>
+<p class="txt">Binance was hacked, Bybit was not. Do depth, price impact and adverse selection react differently on the two venues?</p>
+</div>
+<div class="card">
+<h3>BTC, ETH, SOL, XRP</h3>
+<p class="txt">How do liquidity and price impact differ across assets? We link this to the illiquidity premium R ≈ r + s/h (Lecture 5) in the discussion.</p>
+</div>
+<div class="card">
+<h3>Recovery</h3>
+<p class="txt">Half-life of depth and price impact after the shock, through 5 November and around the reopening of withdrawals on 1 November.</p>
+</div>
+</div>
+<p class="foot">Liquidity under stress · Market Microstructure proposal</p>
+<p class="pg"></p>
+</section></div>
+<div class="notes"><h2 style="font-family:'EB Garamond',Georgia,serif">Speaker notes</h2><ul>
+<li><b>Slide 1.</b> Opening (about 30 seconds). Our project looks at what happens to market liquidity when a large, sudden shock hits the biggest crypto exchange. We use the order book and every trade on Binance and Bybit spot around the hack on 29 October 2026, and we ask a specific question from the lectures: when spreads widen, is it because market makers fear informed traders, or because they are stuck with risky inventory?</li>
+<li><b>Slide 2.</b> Motivation (about 1 minute). On 29 October 2026 around 6.3 billion dollars were drained from Binance hot wallets across ten blockchains, most of it within about 20 minutes starting at roughly 20:05 UTC. Tether froze more than 1.5 billion in USDT afterwards, and Binance said it would cover the losses. For us the interesting part is the structure: an event that starts before it is public, becomes public with some delay, and then triggers freezes and a withdrawal stop. That is exactly the kind of information shock the lecture models are about. Figures are from press reports; we will cite them in the report.</li>
+<li><b>Slide 3.</b> Research question (about 1.5 minutes). Both channels predict wider spreads in a crisis, so just observing wider spreads does not tell us why. The two models make different predictions. In Glosten–Milgrom the spread is driven by the probability of informed trading. In the inventory model the spread is 2 rho sigma squared, so it follows volatility. Kyle adds a twist: lambda is sigma of the fundamental over two times sigma of noise trading, so a wave of panic selling can lower lambda even though information is arriving. Our contribution is to measure all of these around one clean event and see which channel explains the widening.</li>
+<li><b>Slide 4.</b> Framework (about 1 minute). Instead of listing lecture concepts, this slide says what we measure and why. First, the cost of a small trade: quoted, effective and realized half-spread. The realized spread is what the liquidity provider keeps after the price has moved. Second, depth and the cost of larger orders. On both exchanges the quoted spread is stuck at the minimum tick, one cent for ETH/USDT, so the stress does not show up there, it shows up in how much can be traded near the midquote. Third, price impact: how much of a trade's effect is permanent and how much reverses. Fourth, VPIN, an intraday measure of how one-sided order flow is, because the classic PIN needs daily data. Fifth, realized variance, the driver of inventory risk. The order sizes for s of q are examples, we fix them after looking at the data.</li>
+<li><b>Slide 5.</b> Data (about 1 minute). Our own collected data had gaps, so the main data now come from a vendor, CryptoHFTData, for Binance and Bybit spot. We use USDT pairs only: BTC, ETH, SOL and XRP against USDT on both exchanges, so eight markets. Trades and the order book cover the same 15 days, 22 October to 5 November, one week either side of the event day. On Binance the order book is the full book: each hour starts with a snapshot, and updates arrive every 100 milliseconds, so we can rebuild the book exactly. Bybit sends updates every 20 milliseconds, but its book has only 50 levels per side. The trade records include the taker side, so we do not have to guess trade direction. We use Lee-Ready only as a robustness check. We checked all 15 days: every hour is there, no snapshot shows a crossed book, and the update chain has no breaks on the evening of the hack. The few short breaks on other days are followed by a fresh snapshot.</li>
+<li><b>Slide 6.</b> Event design (about 1 minute). The identification is a before-and-after comparison on one event, on two venues. The baseline is the seven days before, 22 to 28 October, weekend included, so we can see how much a normal day varies. The event day is split into the pre-event period, the hack window from about 20:05 UTC, the time of the first public news, which we still have to pin down, and the freezes around 22:00 to 22:30 UTC. The aftermath runs from 30 October to 5 November and includes the reopening of withdrawals on 1 November, so we can follow the recovery over a week. We are open about the limits. Baseline days differ: between 17 and 23 UTC Binance ETH/USDT had about 272 thousand trades on Sunday the 25th and about 726 thousand on the 28th. The quoted spread sits at one tick, so depth and the cost of larger orders carry the analysis. Bybit's book has only 50 levels per side, which for BTC and ETH reaches just 3 to 5 basis points from the midquote, so depth comparisons across venues stay close to the midquote.</li>
+<li><b>Slide 7.</b> First look (about 1.5 minutes). This is a first result from the trade data only, ETH/USDT on Binance, in 10-minute bins. The red bars are 29 October, the blue line is the average of 22 to 28 October for the same time of day. Turnover explodes after 20:00 UTC and peaks at 20:40 with 88.8 million dollars in ten minutes, about 26 times the baseline. Bybit shows the same jump, also about 26 times its normal level. The price falls about 4.5 percent on both exchanges, and net selling dominates on Binance. One thing we want to investigate: in the 10 minutes up to 20:00, shortly before the reported start of the hack at 20:05, Binance turnover is already about 4.6 times normal and sell-heavy, while Bybit is only about 1.5 times normal. That could be unrelated, for example one large seller on Binance, or it could be early informed trading. This is exactly where VPIN and price impact estimates on the order book data will help. We do not claim anything yet.</li>
+<li><b>Slide 8.</b> Method (about 1.5 minutes). The core is the price impact regression from lecture 4 with the inventory extension. The coefficient on signed order size has two parts, lambda for information and beta for inventory, which have the same short-run effect. The trick from the lecture is that order flow is autocorrelated, so only the unexpected part carries information. That identifies lambda separately from beta. Gamma captures order-processing costs and shows up as a transient reversal. First we rebuild the order book from the hourly snapshots and the updates and aggregate to a one-second panel. We estimate everything in rolling windows, so we can see how the parameters move through the event. The test is then simple: does the spread co-move with realized variance, which supports inventory risk, or with VPIN and lambda, which supports adverse selection? As a check we apply the Lee-Ready algorithm to the trades and compare it with the exchange's taker flag. Known caveats from the lecture: tick rounding and heteroskedasticity, so we use robust or GMM-type standard errors.</li>
+<li><b>Slide 9.</b> Extensions (about 1 minute). Once the core is in place, the data lets us add three comparisons. First, Binance against Bybit: Binance was the hacked exchange, Bybit a competitor that was not directly affected, so we can ask whether adverse selection and the loss of depth were specific to the hacked venue. Second, BTC, ETH, SOL and XRP: the assets differ in liquidity, which connects to the illiquidity premium from lecture 5. With only four assets this stays a discussion, not a regression. Third, recovery: how long do depth and price impact take to return to normal, within the event day, over the following week and around the reopening of withdrawals on 1 November. These are extensions, we only do them if the core is finished on time.</li>
+</ul></div>
+</body>
+</html>
