@@ -2,3 +2,7 @@
 .RData
 .Rproj.user/
 *.parquet
+data/
+.venv/
+__pycache__/
+.env
